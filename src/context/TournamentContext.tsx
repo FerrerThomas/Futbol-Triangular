@@ -95,7 +95,7 @@ export const TournamentProvider: React.FC<{ children: React.ReactNode }> = ({ ch
     nombreTorneo: 'Copa Triangular',
     fechaCalendario: DYNAMIC_SATURDAYS[0].isoDate,
     fechaFormateada: DYNAMIC_SATURDAYS[0].fullDate,
-    hora: '21:00',
+    hora: '14:00',
     sede: 'Sede Central',
     estado: 'PROXIMA',
     confirmadosCount: 0,

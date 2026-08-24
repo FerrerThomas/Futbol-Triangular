@@ -59,7 +59,7 @@ export const HomeView: React.FC = () => {
             PRÓXIMA FECHA
           </h2>
           <span className="px-3 py-1 rounded-md bg-[#e4efe7] text-brand-green font-athletic-header text-base font-bold tracking-wider">
-            {currentFecha.hora} HS
+            SÁB {currentFecha.hora}
           </span>
         </div>
 
