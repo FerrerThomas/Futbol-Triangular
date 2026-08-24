@@ -20,17 +20,34 @@ export const HomeView: React.FC = () => {
   const top4 = globalRankings.slice(0, 4);
   const hasPlayers = players.length > 0;
 
-  const handleWhatsAppShare = () => {
+  const handleWhatsAppShare = async () => {
     const appUrl = 'https://futbol-triangular-laplata.vercel.app/';
-    const text = encodeURIComponent(
+    const rawMessage =
       `⚽ *¡TORNEO TRIANGULAR - FECHA #${currentFecha.numeroFecha}!* ⚽\n\n` +
       `📅 *Fecha:* ${currentFecha.fechaFormateada} - ${currentFecha.hora} hs\n` +
       `🏟 *Sede:* ${currentFecha.sede}\n` +
       `👥 *Confirmados:* ${currentFecha.confirmadosCount}/${currentFecha.maxJugadores}\n\n` +
       `¡Confirmá tu asistencia o sumate al torneo acá!\n` +
-      `👉 ${appUrl}`
-    );
-    window.open(`https://wa.me/?text=${text}`, '_blank');
+      `👉 ${appUrl}`;
+
+    // 1. En celulares: Usar Web Share API nativo si está disponible
+    if (navigator.share) {
+      try {
+        await navigator.share({
+          title: 'TRIANGULAR - Torneo de Fútbol',
+          text: rawMessage,
+        });
+        return;
+      } catch (err) {
+        // Si el usuario canceló el diálogo nativo, no hacemos nada
+        if ((err as Error).name === 'AbortError') return;
+      }
+    }
+
+    // 2. Fallback estándar compatible con WhatsApp Web y WhatsApp móvil
+    const encodedText = encodeURIComponent(rawMessage);
+    const whatsappUrl = `https://api.whatsapp.com/send?text=${encodedText}`;
+    window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
   };
 
   return (
