@@ -21,13 +21,14 @@ export const HomeView: React.FC = () => {
   const hasPlayers = players.length > 0;
 
   const handleWhatsAppShare = () => {
+    const appUrl = 'https://futbol-triangular-laplata.vercel.app/';
     const text = encodeURIComponent(
-      `⚽ *¡TORNEO TRIANGULAR - FECHA ${currentFecha.numeroFecha}!* ⚽\n` +
+      `⚽ *¡TORNEO TRIANGULAR - FECHA #${currentFecha.numeroFecha}!* ⚽\n\n` +
       `📅 *Fecha:* ${currentFecha.fechaFormateada} - ${currentFecha.hora} hs\n` +
       `🏟 *Sede:* ${currentFecha.sede}\n` +
       `👥 *Confirmados:* ${currentFecha.confirmadosCount}/${currentFecha.maxJugadores}\n\n` +
       `¡Confirmá tu asistencia o sumate al torneo acá!\n` +
-      `👉 ${window.location.href}`
+      `👉 ${appUrl}`
     );
     window.open(`https://wa.me/?text=${text}`, '_blank');
   };
@@ -90,8 +91,8 @@ export const HomeView: React.FC = () => {
             <button
               onClick={toggleUserConfirmation}
               className={`flex items-center justify-center gap-2 px-5 py-3 rounded-xl font-athletic-header text-xl tracking-wider transition-all duration-200 shadow-sm active:scale-95 ${isUserConfirmed
-                  ? 'bg-brand-green text-white hover:bg-brand-darkGreen'
-                  : 'bg-gray-100 text-gray-700 border border-gray-300 hover:bg-gray-200'
+                ? 'bg-brand-green text-white hover:bg-brand-darkGreen'
+                : 'bg-gray-100 text-gray-700 border border-gray-300 hover:bg-gray-200'
                 }`}
             >
               <span>{isUserConfirmed ? 'CONFIRMADO' : 'CONFIRMAR'}</span>
@@ -196,20 +197,20 @@ export const HomeView: React.FC = () => {
                 <div
                   key={player.jugadorId}
                   className={`grid grid-cols-12 items-center px-4 py-3 transition-colors ${isFirst
-                      ? 'bg-[#fefce8]/80 hover:bg-[#fef9c3]'
-                      : 'hover:bg-gray-50/80'
+                    ? 'bg-[#fefce8]/80 hover:bg-[#fef9c3]'
+                    : 'hover:bg-gray-50/80'
                     }`}
                 >
                   {/* Position Number */}
                   <div className="col-span-2 text-center">
                     <span
                       className={`font-athletic-header text-2xl font-black ${isFirst
-                          ? 'text-[#854d0e]'
-                          : isSecond
-                            ? 'text-gray-700'
-                            : isThird
-                              ? 'text-[#9a3412]'
-                              : 'text-gray-400'
+                        ? 'text-[#854d0e]'
+                        : isSecond
+                          ? 'text-gray-700'
+                          : isThird
+                            ? 'text-[#9a3412]'
+                            : 'text-gray-400'
                         }`}
                     >
                       {player.posicion}
