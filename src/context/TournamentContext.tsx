@@ -69,19 +69,15 @@ interface TournamentContextType {
   refreshData: () => Promise<void>;
 }
 
+import { getUpcomingSaturdays } from '../utils/dateUtils';
+
 const TEAMS: Equipo[] = [
   { id: 'negro', nombre: 'TEAM NEGRO', colorHex: '#14171a', theme: 'negro' },
   { id: 'blanco', nombre: 'TEAM BLANCO', colorHex: '#ffffff', theme: 'blanco' },
   { id: 'pechera', nombre: 'TEAM PECHERA', colorHex: '#ccff00', theme: 'pechera' },
 ];
 
-const SATURDAYS = [
-  { day: 'SÁB', date: '05', fullDate: '05 Nov 2024' },
-  { day: 'SÁB', date: '12', fullDate: '12 Nov 2024', active: true },
-  { day: 'SÁB', date: '19', fullDate: '19 Nov 2024' },
-  { day: 'SÁB', date: '26', fullDate: '26 Nov 2024' },
-  { day: 'SÁB', date: '03', fullDate: '03 Dic 2024' },
-];
+const DYNAMIC_SATURDAYS = getUpcomingSaturdays(5);
 
 const TournamentContext = createContext<TournamentContextType | undefined>(undefined);
 
@@ -90,14 +86,15 @@ export const TournamentProvider: React.FC<{ children: React.ReactNode }> = ({ ch
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const [players, setPlayers] = useState<Jugador[]>([]);
   const [teams] = useState<Equipo[]>(TEAMS);
-  const [selectedSaturday, setSelectedSaturday] = useState<string>('12 Nov 2024');
+  const [availableSaturdays] = useState(DYNAMIC_SATURDAYS);
+  const [selectedSaturday, setSelectedSaturdayState] = useState<string>(DYNAMIC_SATURDAYS[0].fullDate);
 
   const [currentFecha, setCurrentFecha] = useState<Fecha>({
-    id: '00000000-0000-0000-0000-000000000014',
-    numeroFecha: 14,
-    nombreTorneo: 'Copa Otoño',
-    fechaCalendario: '2024-11-12',
-    fechaFormateada: '12 Nov 2024',
+    id: '00000000-0000-0000-0000-000000000001',
+    numeroFecha: 1,
+    nombreTorneo: 'Copa Triangular',
+    fechaCalendario: DYNAMIC_SATURDAYS[0].isoDate,
+    fechaFormateada: DYNAMIC_SATURDAYS[0].fullDate,
     hora: '21:00',
     sede: 'Sede Central',
     estado: 'PROXIMA',
@@ -105,6 +102,18 @@ export const TournamentProvider: React.FC<{ children: React.ReactNode }> = ({ ch
     maxJugadores: 15,
     totalPartidosFecha: 6,
   });
+
+  const setSelectedSaturday = (fullDate: string) => {
+    setSelectedSaturdayState(fullDate);
+    const found = availableSaturdays.find(s => s.fullDate === fullDate);
+    if (found) {
+      setCurrentFecha(prev => ({
+        ...prev,
+        fechaCalendario: found.isoDate,
+        fechaFormateada: found.fullDate,
+      }));
+    }
+  };
 
   const [confirmedPlayerIds, setConfirmedPlayerIds] = useState<string[]>([]);
   const [isUserConfirmed, setIsUserConfirmed] = useState(false);
@@ -544,7 +553,7 @@ export const TournamentProvider: React.FC<{ children: React.ReactNode }> = ({ ch
         players,
         teams,
         currentFecha,
-        availableSaturdays: SATURDAYS,
+        availableSaturdays,
         selectedSaturday,
         setSelectedSaturday,
         lineups,

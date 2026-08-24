@@ -4,7 +4,7 @@ import { ArrowLeft, Settings, User } from 'lucide-react';
 import { RegisterPlayerModal } from './RegisterPlayerModal';
 
 export const Navbar: React.FC = () => {
-  const { currentView, setCurrentView, isBackendConnected } = useTournament();
+  const { currentView, setCurrentView } = useTournament();
   const [showRegisterModal, setShowRegisterModal] = useState(false);
 
   if (currentView === 'teams') {
@@ -19,17 +19,9 @@ export const Navbar: React.FC = () => {
             <ArrowLeft className="w-6 h-6 stroke-[2.5]" />
           </button>
 
-          <div className="text-center">
-            <h1 className="font-brand-italic text-2xl font-black text-brand-green tracking-wide leading-none">
-              NUEVA FECHA
-            </h1>
-            {isBackendConnected && (
-              <span className="text-[10px] font-bold text-emerald-600 flex items-center justify-center gap-1 mt-0.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                Cloud Supabase
-              </span>
-            )}
-          </div>
+          <h1 className="font-brand-italic text-3xl font-black text-brand-green tracking-wide">
+            NUEVA FECHA
+          </h1>
 
           <button
             onClick={() => setShowRegisterModal(true)}
@@ -66,20 +58,12 @@ export const Navbar: React.FC = () => {
           </svg>
         </button>
 
-        <div className="flex flex-col items-center">
-          <button 
-            onClick={() => setCurrentView('home')}
-            className="font-brand-italic text-[2.1rem] font-black text-brand-green tracking-wider hover:scale-105 transition-transform leading-none"
-          >
-            TRIANGULAR
-          </button>
-          {isBackendConnected && (
-            <span className="text-[9px] font-bold text-emerald-600 flex items-center gap-1 uppercase tracking-widest mt-0.5">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-              Conectado a Supabase
-            </span>
-          )}
-        </div>
+        <button 
+          onClick={() => setCurrentView('home')}
+          className="font-brand-italic text-[2.1rem] font-black text-brand-green tracking-wider hover:scale-105 transition-transform"
+        >
+          TRIANGULAR
+        </button>
 
         <button 
           onClick={() => setShowRegisterModal(true)}

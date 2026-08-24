@@ -89,11 +89,10 @@ export const HomeView: React.FC = () => {
 
             <button
               onClick={toggleUserConfirmation}
-              className={`flex items-center justify-center gap-2 px-5 py-3 rounded-xl font-athletic-header text-xl tracking-wider transition-all duration-200 shadow-sm active:scale-95 ${
-                isUserConfirmed
+              className={`flex items-center justify-center gap-2 px-5 py-3 rounded-xl font-athletic-header text-xl tracking-wider transition-all duration-200 shadow-sm active:scale-95 ${isUserConfirmed
                   ? 'bg-brand-green text-white hover:bg-brand-darkGreen'
                   : 'bg-gray-100 text-gray-700 border border-gray-300 hover:bg-gray-200'
-              }`}
+                }`}
             >
               <span>{isUserConfirmed ? 'CONFIRMADO' : 'CONFIRMAR'}</span>
               <CheckCircle2 className={`w-5 h-5 ${isUserConfirmed ? 'stroke-white' : 'stroke-gray-500'}`} />
@@ -135,7 +134,7 @@ export const HomeView: React.FC = () => {
             className="flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[#0d5c2f] text-white font-athletic-header text-lg hover:bg-brand-darkGreen transition-colors shadow-sm"
           >
             <Play className="w-5 h-5 fill-white" />
-            <span>Consola En Vivo</span>
+            <span>En Vivo</span>
           </button>
         </div>
       </section>
@@ -196,24 +195,22 @@ export const HomeView: React.FC = () => {
               return (
                 <div
                   key={player.jugadorId}
-                  className={`grid grid-cols-12 items-center px-4 py-3 transition-colors ${
-                    isFirst
+                  className={`grid grid-cols-12 items-center px-4 py-3 transition-colors ${isFirst
                       ? 'bg-[#fefce8]/80 hover:bg-[#fef9c3]'
                       : 'hover:bg-gray-50/80'
-                  }`}
+                    }`}
                 >
                   {/* Position Number */}
                   <div className="col-span-2 text-center">
                     <span
-                      className={`font-athletic-header text-2xl font-black ${
-                        isFirst
+                      className={`font-athletic-header text-2xl font-black ${isFirst
                           ? 'text-[#854d0e]'
                           : isSecond
-                          ? 'text-gray-700'
-                          : isThird
-                          ? 'text-[#9a3412]'
-                          : 'text-gray-400'
-                      }`}
+                            ? 'text-gray-700'
+                            : isThird
+                              ? 'text-[#9a3412]'
+                              : 'text-gray-400'
+                        }`}
                     >
                       {player.posicion}
                     </span>
